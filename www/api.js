@@ -268,7 +268,9 @@
     absent: function (r) { return authed(both("absent/" + r)); },
     exemptions: function (r) { return authed(["sis/remote/exemptions/" + r]); },
     subjects: async function (r) {
-      var d = await authed(["sis/attendance/subject/wise/record/" + r]);
+      // Same casing fallback as the other attendance calls, and the roll number as the college stores it.
+      var up = String(r).toUpperCase();
+      var d = await authed(both("subject/wise/record/" + r).concat(up !== r ? both("subject/wise/record/" + up) : []));
       return d && d.data ? d.data : d; // the reply wraps its content in "data"
     },
     marks: function (r) { return authed(["sis/ca/marks/v2/" + r]); },
